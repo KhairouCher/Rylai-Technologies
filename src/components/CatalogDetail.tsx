@@ -1,63 +1,47 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { getProject, projects } from "@/lib/projects";
-import StatusPill from "@/components/StatusPill";
+import type { CatalogItem } from "@/lib/catalog";
+import StatusPill from "./StatusPill";
 
-export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
-}
-
-export async function generateMetadata(
-  props: PageProps<"/projects/[slug]">
-): Promise<Metadata> {
-  const { slug } = await props.params;
-  const project = getProject(slug);
-  if (!project) return {};
-  return {
-    title: `${project.name} — Khairou Cher`,
-    description: project.summary,
-  };
-}
-
-export default async function ProjectPage(
-  props: PageProps<"/projects/[slug]">
-) {
-  const { slug } = await props.params;
-  const project = getProject(slug);
-  if (!project) notFound();
-
+export default function CatalogDetail({
+  item,
+  backHref,
+  backLabel,
+}: {
+  item: CatalogItem;
+  backHref: string;
+  backLabel: string;
+}) {
   return (
     <article>
       <header className="border-b border-border">
         <div className="mx-auto max-w-5xl px-6 py-14">
           <Link
-            href="/projects"
+            href={backHref}
             className="font-mono text-xs uppercase tracking-widest text-muted hover:text-foreground"
           >
-            ← All projects
+            ← {backLabel}
           </Link>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <p
               className="font-mono text-sm uppercase tracking-widest"
-              style={{ color: project.accent }}
+              style={{ color: item.accent }}
             >
-              {project.category}
+              {item.category}
             </p>
-            <StatusPill status={project.status} label={project.statusLabel} />
+            <StatusPill status={item.status} label={item.statusLabel} />
           </div>
 
           <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-            {project.name}
+            {item.name}
           </h1>
           <p className="mt-3 max-w-2xl text-lg text-muted leading-relaxed">
-            {project.tagline}
+            {item.tagline}
           </p>
 
           <div className="mt-6 flex flex-wrap gap-2">
-            {project.tech.map((t) => (
+            {item.tech.map((t) => (
               <span
                 key={t}
                 className="rounded-md border border-border bg-surface px-3 py-1.5 font-mono text-xs text-muted"
@@ -69,13 +53,13 @@ export default async function ProjectPage(
         </div>
       </header>
 
-      {project.cover && (
+      {item.cover && (
         <div className="border-b border-border bg-surface">
           <div className="mx-auto max-w-5xl px-6 py-10">
             <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-border">
               <Image
-                src={project.cover}
-                alt={`${project.name} cover`}
+                src={item.cover}
+                alt={`${item.name} cover`}
                 fill
                 sizes="(min-width: 1024px) 1024px, 100vw"
                 className="object-cover"
@@ -89,7 +73,7 @@ export default async function ProjectPage(
       <div className="mx-auto max-w-5xl px-6 py-16">
         <div className="grid gap-16 lg:grid-cols-[1.3fr_1fr]">
           <div className="space-y-5 text-muted leading-relaxed">
-            {project.description.map((paragraph, i) => (
+            {item.description.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
           </div>
@@ -99,7 +83,7 @@ export default async function ProjectPage(
               Highlights
             </h2>
             <ul className="mt-4 space-y-5">
-              {project.features.map((f) => (
+              {item.features.map((f) => (
                 <li key={f.title}>
                   <p className="font-medium">{f.title}</p>
                   <p className="mt-1 text-sm text-muted leading-relaxed">
@@ -111,13 +95,13 @@ export default async function ProjectPage(
           </div>
         </div>
 
-        {project.gallery.length > 0 && (
+        {item.gallery.length > 0 && (
           <div className="mt-20">
             <h2 className="font-mono text-xs uppercase tracking-widest text-muted">
               Screens
             </h2>
             <div className="mt-6 grid gap-6 sm:grid-cols-2">
-              {project.gallery.map((shot) => (
+              {item.gallery.map((shot) => (
                 <figure
                   key={shot.src}
                   className="overflow-hidden rounded-xl border border-border bg-surface"
@@ -140,9 +124,9 @@ export default async function ProjectPage(
           </div>
         )}
 
-        {project.links.length > 0 && (
+        {item.links.length > 0 && (
           <div className="mt-16 flex flex-wrap gap-4">
-            {project.links.map((link) => (
+            {item.links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}

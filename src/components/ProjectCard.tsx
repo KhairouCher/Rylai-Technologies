@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Project } from "@/lib/projects";
+import type { CatalogItem } from "@/lib/catalog";
 import StatusPill from "./StatusPill";
 
-export default function ProjectCard({ project }: { project: Project }) {
+export default function ProjectCard({ project }: { project: CatalogItem }) {
+  const href = `/${project.kind === "product" ? "products" : "portfolio"}/${project.slug}`;
   return (
     <Link
-      href={`/projects/${project.slug}`}
+      href={href}
       className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-black/5"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border bg-background">

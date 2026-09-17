@@ -1,16 +1,17 @@
-import type { ProjectStatus } from "@/lib/projects";
+import type { ItemStatus } from "@/lib/catalog";
 
-const dotClass: Record<ProjectStatus, string> = {
+const dotClass: Record<ItemStatus, string> = {
   live: "bg-emerald-500",
   "in-development": "bg-amber-500",
   prototype: "bg-sky-500",
+  concept: "bg-zinc-500",
 };
 
 export default function StatusPill({
   status,
   label,
 }: {
-  status: ProjectStatus;
+  status: ItemStatus;
   label: string;
 }) {
   return (

@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Khairou Cher — Software for real shops",
+  title: "Rylai Technologies — Software for real shops",
   description:
-    "Portfolio of Khairou Cher: offline-first point-of-sale systems, e-commerce and internal tools built for real businesses in Algeria.",
+    "Rylai Technologies builds offline-first point-of-sale systems and e-commerce tools for real businesses in Algeria, and takes on private client work.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

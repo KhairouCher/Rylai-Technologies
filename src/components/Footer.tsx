@@ -28,7 +28,7 @@ export default function Footer() {
           </div>
         </div>
         <p className="mt-10 text-xs text-muted">
-          &copy; {new Date().getFullYear()} Khairou Cher. Built with Next.js.
+          &copy; {new Date().getFullYear()} Rylai Technologies. Built with Next.js.
         </p>
       </div>
     </footer>

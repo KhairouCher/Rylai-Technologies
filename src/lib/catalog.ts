@@ -1,11 +1,14 @@
-export type ProjectStatus = "live" | "in-development" | "prototype";
+export type ItemKind = "product" | "portfolio";
 
-export type Project = {
+export type ItemStatus = "live" | "in-development" | "prototype" | "concept";
+
+export type CatalogItem = {
   slug: string;
+  kind: ItemKind;
   name: string;
   tagline: string;
   category: string;
-  status: ProjectStatus;
+  status: ItemStatus;
   statusLabel: string;
   summary: string;
   description: string[];
@@ -17,9 +20,10 @@ export type Project = {
   accent: string;
 };
 
-export const projects: Project[] = [
+export const products: CatalogItem[] = [
   {
     slug: "rylai-pos",
+    kind: "product",
     name: "Rylai POS",
     tagline: "Offline-first retail POS for shops that can't afford downtime",
     category: "Point of Sale",
@@ -28,9 +32,10 @@ export const projects: Project[] = [
     summary:
       "A Windows checkout terminal paired with an Android stock companion, built for shops running on unreliable power and no internet — every sale commits locally first, stock is never an editable number, and the till still works through a blackout.",
     description: [
-      "Rylai POS is a checkout terminal for small and mid-size retail shops — the kind of stores I grew up around, where the power cuts out mid-afternoon and the internet connection is a 4G dongle that may or may not have credit on it. The till is built so that never matters: no network call ever sits on the critical path of finishing a sale.",
+      "Rylai POS is a checkout terminal for small and mid-size retail shops — the kind of stores we grew up around, where the power cuts out mid-afternoon and the internet connection is a 4G dongle that may or may not have credit on it. The till is built so that never matters: no network call ever sits on the critical path of finishing a sale.",
       "Stock isn't a number you edit — it's the sum of an append-only movement ledger, so the Windows till and the Android companion never fight over whose count is right. The same domain and data layer power both, tested with 219 unit tests and 66 integration tests against real SQLite rather than fakes.",
       "One binary serves supermarkets, pharmacies, spare-parts shops and clothing stores through a configurable store profile instead of separate forks — and the whole terminal is bilingual French/Arabic with right-to-left support, because that's what the counter actually needs in Algeria.",
+      "Still in active development — licensing model (subscription vs. one-time, and which features sit behind which tier) isn't locked yet. Get in touch if you'd want this running at your counter.",
     ],
     features: [
       { title: "Event-sourced stock", detail: "Every stock change is a ledger row, not an overwrite — concurrent writers on till and phone never conflict." },
@@ -52,7 +57,38 @@ export const projects: Project[] = [
     accent: "#9d174d",
   },
   {
+    slug: "storefront",
+    kind: "product",
+    name: "Rylai Storefront",
+    tagline:
+      "White-label e-commerce storefronts for WooCommerce — themed, not templated",
+    category: "E-commerce Platform",
+    status: "concept",
+    statusLabel: "Concept — not yet in development",
+    summary:
+      "A ready-made storefront app and site that a merchant can theme to their own brand — fonts, colors, layout — and point at their existing WooCommerce store. No rebuild, no migration, licensed the same way as Rylai POS.",
+    description: [
+      "Working title — the name isn't final. The idea: most WooCommerce stores are stuck with whatever theme they started with, and a custom storefront build is out of reach for a small merchant. Rylai Storefront would let them pick fonts, colors and a layout preset, hook it up to their store's WooCommerce REST/Store API, and have a properly themed storefront without touching a line of code or migrating any data.",
+      "The plan is one codebase with a config/theme layer — design tokens for fonts, colors and layout, gated by a license key — rather than a custom build per customer. That's the same licensing pattern as Rylai POS, and it's what keeps a one-person shop able to support many merchants at once instead of maintaining a fork per client.",
+      "This is still at the idea stage — no code yet. It exists here because it's the next thing in the pipeline, not because it's ready to use.",
+    ],
+    features: [
+      { title: "Theme, don't template", detail: "Fonts, colors and layout presets a merchant can pick without touching code or hiring a developer." },
+      { title: "Points at your own store", detail: "Connects straight to an existing WooCommerce site via its REST/Store API — no data migration." },
+      { title: "License-gated tiers", detail: "One codebase with a config/theme layer, same licensing pattern as Rylai POS, instead of a custom build per customer." },
+    ],
+    tech: ["WooCommerce REST API", "Next.js", "Configurable theme engine"],
+    cover: "",
+    gallery: [],
+    links: [],
+    accent: "#7c3aed",
+  },
+];
+
+export const portfolio: CatalogItem[] = [
+  {
     slug: "elecmarket",
+    kind: "portfolio",
     name: "ElecMarket DZ",
     tagline: "Electronics marketplace built for Algeria's cash-first market",
     category: "E-commerce",
@@ -84,6 +120,7 @@ export const projects: Project[] = [
   },
   {
     slug: "archpresent",
+    kind: "portfolio",
     name: "ArchPresent",
     tagline: "Turns architecture PSD templates into browser-editable ones",
     category: "Internal Tool",
@@ -110,6 +147,12 @@ export const projects: Project[] = [
   },
 ];
 
-export function getProject(slug: string) {
-  return projects.find((p) => p.slug === slug);
+export const allItems: CatalogItem[] = [...products, ...portfolio];
+
+export function getProduct(slug: string) {
+  return products.find((p) => p.slug === slug);
+}
+
+export function getPortfolioItem(slug: string) {
+  return portfolio.find((p) => p.slug === slug);
 }
