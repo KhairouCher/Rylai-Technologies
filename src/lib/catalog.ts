@@ -63,7 +63,7 @@ export const products: CatalogItem[] = [
     showcase: {
       desktop: "/images/pos-app/till/checkout.jpg",
       label: "Rylai POS — till",
-      phone: "/images/pos-app/companion-stock.png",
+      phone: "/images/pos-app/phone/home.png",
     },
     gallery: [
       { wide: true, src: "/images/pos-app/till/checkout.jpg", caption: "Windows till — checkout with pinned products, batch expiry dates and a one-key finish" },
@@ -74,10 +74,9 @@ export const products: CatalogItem[] = [
       { wide: true, src: "/images/pos-app/till/cash-drawer.jpg", caption: "Cash drawer — opening float, expected cash and a full shift history" },
       { wide: true, src: "/images/pos-app/till/restaurant-layout.jpg", caption: "Restaurant layout — open orders and a kitchen button, same till" },
       { wide: true, src: "/images/pos-app/till/receipt-designer.jpg", caption: "Receipt designer with a live preview" },
-      { src: "/images/pos-app/companion-login.png", caption: "Android companion — bilingual sign-in, Arabic RTL" },
-      { src: "/images/pos-app/companion-stock.png", caption: "Android companion — live stock levels, searchable by name, code or barcode" },
-      { src: "/images/pos-app/companion-adjust.png", caption: "Android companion — manual stock correction with a reason code" },
-      { src: "/images/pos-app/companion-debts.png", caption: "Android companion — customer and supplier debt tracking" },
+      { src: "/images/pos-app/phone/home.png", caption: "Android companion — home: stock, stats, debts, customers, expenses, products, purchases and staff" },
+      { src: "/images/pos-app/phone/home-more.png", caption: "Android companion — batches with expiry dates, partners, activity journal and label printing" },
+      { src: "/images/pos-app/phone/settings.png", caption: "Android companion — language, light or dark theme and colour, matching the till" },
     ],
     links: [
       { label: "Build your app and see the price", href: "/products/rylai-pos/builder/en" },
