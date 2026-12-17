@@ -15,7 +15,13 @@ export type CatalogItem = {
   features: { title: string; detail: string }[];
   tech: string[];
   cover: string;
-  gallery: { src: string; caption: string }[];
+  /** The product's own mark, shown on cards and page headers. */
+  logo?: string;
+  /** Short facts shown as tiles under the header. */
+  stats?: { value: string; label: string }[];
+  /** The hero picture: a desktop screen, with a phone screen laid over its corner. */
+  showcase?: { desktop: string; label: string; phone?: string };
+  gallery: { src: string; caption: string; wide?: boolean }[];
   links: { label: string; href: string }[];
   accent: string;
 };
@@ -46,42 +52,42 @@ export const products: CatalogItem[] = [
       { title: "Role-gated & audited", detail: "Permissions enforced in the domain layer, with a written audit log and manager-override tracking on discounts." },
     ],
     tech: ["C#", ".NET 8", "WinUI 3", ".NET MAUI", "EF Core", "SQLite / SQLCipher"],
-    cover: "/images/pos-app/companion-stock.png",
+    cover: "/images/pos-app/till/checkout.jpg",
+    logo: "/images/brand/rylai-mark.png",
+    stats: [
+      { value: "Windows + Android", label: "Till and phone companion" },
+      { value: "Offline-first", label: "Sells through a blackout" },
+      { value: "FR · AR · EN", label: "Arabic read right to left" },
+      { value: "Guides included", label: "User guide and manual, 3 languages" },
+    ],
+    showcase: {
+      desktop: "/images/pos-app/till/checkout.jpg",
+      label: "Rylai POS — till",
+      phone: "/images/pos-app/companion-stock.png",
+    },
     gallery: [
-      { src: "/images/pos-app/companion-login.png", caption: "Bilingual sign-in — Arabic RTL" },
-      { src: "/images/pos-app/companion-stock.png", caption: "Live stock levels, searchable by name, code or barcode" },
-      { src: "/images/pos-app/companion-adjust.png", caption: "Manual stock correction with a reason code" },
-      { src: "/images/pos-app/companion-debts.png", caption: "Customer and supplier debt tracking" },
+      { wide: true, src: "/images/pos-app/till/checkout.jpg", caption: "Windows till — checkout with pinned products, batch expiry dates and a one-key finish" },
+      { wide: true, src: "/images/pos-app/till/product-search.jpg", caption: "Every product one keystroke away — search by name, SKU or barcode, filter by category" },
+      { wide: true, src: "/images/pos-app/till/products.jpg", caption: "Product catalogue with SKU, barcode, cost and up to four price tiers" },
+      { wide: true, src: "/images/pos-app/till/inventory.jpg", caption: "Inventory by location, with stock value and reorder levels" },
+      { wide: true, src: "/images/pos-app/till/reports.jpg", caption: "Statistics — margin, net profit, best sellers and payment methods" },
+      { wide: true, src: "/images/pos-app/till/cash-drawer.jpg", caption: "Cash drawer — opening float, expected cash and a full shift history" },
+      { wide: true, src: "/images/pos-app/till/restaurant-layout.jpg", caption: "Restaurant layout — open orders and a kitchen button, same till" },
+      { wide: true, src: "/images/pos-app/till/receipt-designer.jpg", caption: "Receipt designer with a live preview" },
+      { src: "/images/pos-app/companion-login.png", caption: "Android companion — bilingual sign-in, Arabic RTL" },
+      { src: "/images/pos-app/companion-stock.png", caption: "Android companion — live stock levels, searchable by name, code or barcode" },
+      { src: "/images/pos-app/companion-adjust.png", caption: "Android companion — manual stock correction with a reason code" },
+      { src: "/images/pos-app/companion-debts.png", caption: "Android companion — customer and supplier debt tracking" },
     ],
-    links: [],
+    links: [
+      { label: "Build your app and see the price", href: "/products/rylai-pos/builder/en" },
+      { label: "User guide — English · Français · العربية", href: "/products/rylai-pos/guide/en" },
+      { label: "User guide (PDF)", href: "/downloads/Rylai-POS-Guide.pdf" },
+      { label: "User manual — English (PDF)", href: "/downloads/Rylai-POS-Manual-EN.pdf" },
+      { label: "Manuel d'utilisation — Français (PDF)", href: "/downloads/Rylai-POS-Manual-FR.pdf" },
+      { label: "دليل المستخدم — العربية (PDF)", href: "/downloads/Rylai-POS-Manual-AR.pdf" },
+    ],
     accent: "#9d174d",
-  },
-  {
-    slug: "storefront",
-    kind: "product",
-    name: "Rylai Storefront",
-    tagline:
-      "White-label e-commerce storefronts for WooCommerce — themed, not templated",
-    category: "E-commerce Platform",
-    status: "concept",
-    statusLabel: "Concept — not yet in development",
-    summary:
-      "A ready-made storefront app and site that a merchant can theme to their own brand — fonts, colors, layout — and point at their existing WooCommerce store. No rebuild, no migration, licensed the same way as Rylai POS.",
-    description: [
-      "Working title — the name isn't final. The idea: most WooCommerce stores are stuck with whatever theme they started with, and a custom storefront build is out of reach for a small merchant. Rylai Storefront would let them pick fonts, colors and a layout preset, hook it up to their store's WooCommerce REST/Store API, and have a properly themed storefront without touching a line of code or migrating any data.",
-      "The plan is one codebase with a config/theme layer — design tokens for fonts, colors and layout, gated by a license key — rather than a custom build per customer. That's the same licensing pattern as Rylai POS, and it's what keeps a one-person shop able to support many merchants at once instead of maintaining a fork per client.",
-      "This is still at the idea stage — no code yet. It exists here because it's the next thing in the pipeline, not because it's ready to use.",
-    ],
-    features: [
-      { title: "Theme, don't template", detail: "Fonts, colors and layout presets a merchant can pick without touching code or hiring a developer." },
-      { title: "Points at your own store", detail: "Connects straight to an existing WooCommerce site via its REST/Store API — no data migration." },
-      { title: "License-gated tiers", detail: "One codebase with a config/theme layer, same licensing pattern as Rylai POS, instead of a custom build per customer." },
-    ],
-    tech: ["WooCommerce REST API", "Next.js", "Configurable theme engine"],
-    cover: "",
-    gallery: [],
-    links: [],
-    accent: "#7c3aed",
   },
 ];
 
@@ -109,13 +115,27 @@ export const portfolio: CatalogItem[] = [
       { title: "Mobile companion", detail: "The storefront cross-promotes a Google Play companion app for on-the-go browsing." },
     ],
     tech: ["Next.js 16", "React 19", "TypeScript", "Swiper", "FontAwesome"],
-    cover: "/images/elecmarket/promo.jpg",
-    gallery: [
-      { src: "/images/elecmarket/promo.jpg", caption: "Homepage hero — app cross-promotion" },
-      { src: "/images/elecmarket/mid-banner.jpg", caption: "Category promotional banner" },
-      { src: "/images/elecmarket/product.jpg", caption: "Product photography" },
+    cover: "/images/elecmarket/store/home.jpg",
+    logo: "/images/brand/elecmarket-logo.png",
+    stats: [
+      { value: "950+", label: "Products online" },
+      { value: "58 wilayas", label: "Delivery across Algeria" },
+      { value: "Cash on delivery", label: "Built for a cash-first market" },
+      { value: "Web + Android", label: "Store and Google Play app" },
     ],
-    links: [],
+    showcase: {
+      desktop: "/images/elecmarket/store/home.jpg",
+      label: "elecmarket-dz.com",
+      phone: "/images/elecmarket/store/mobile-home.jpg",
+    },
+    gallery: [
+      { wide: true, src: "/images/elecmarket/store/home.jpg", caption: "Home — category tree, brand carousel and new arrivals" },
+      { wide: true, src: "/images/elecmarket/store/category.jpg", caption: "Category listing with price filter, stock status and quick add to cart" },
+      { wide: true, src: "/images/elecmarket/store/product.jpg", caption: "Product page — price, stock, delivery to 58 wilayas and a datasheet download" },
+      { wide: true, src: "/images/elecmarket/store/brands.jpg", caption: "Brands directory" },
+      { src: "/images/elecmarket/store/mobile-home.jpg", caption: "On a phone — the same store, with the Android app promoted at the top" },
+    ],
+    links: [{ label: "Visit the live store", href: "https://elecmarket-dz.com" }],
     accent: "#dc2626",
   },
   {

@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { accentGlow, accentText } from "@/lib/accent";
 import type { CatalogItem } from "@/lib/catalog";
+import LogoBadge from "./LogoBadge";
 import StatusPill from "./StatusPill";
 
 export default function ProjectCard({ project }: { project: CatalogItem }) {
@@ -8,31 +10,36 @@ export default function ProjectCard({ project }: { project: CatalogItem }) {
   return (
     <Link
       href={href}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-black/5"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all hover:-translate-y-1 hover:border-foreground/30 hover:shadow-xl hover:shadow-black/10"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border bg-background">
+      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border bg-background">
         {project.cover ? (
           <Image
             src={project.cover}
             alt={`${project.name} screenshot`}
             fill
             sizes="(min-width: 768px) 33vw, 100vw"
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
           />
         ) : (
           <div
             className="flex h-full w-full items-center justify-center"
             style={{
-              background: `linear-gradient(135deg, ${project.accent}22, transparent)`,
+              background: `linear-gradient(135deg, ${accentGlow(project.accent, 30)}, transparent)`,
             }}
           >
             <span
               className="px-6 text-center text-xl font-semibold tracking-tight"
-              style={{ color: project.accent }}
+              style={{ color: accentText(project.accent) }}
             >
               {project.name}
             </span>
           </div>
+        )}
+        {project.logo && (
+          <span className="absolute left-3 top-3">
+            <LogoBadge src={project.logo} name={project.name} size={44} />
+          </span>
         )}
       </div>
 
@@ -41,7 +48,7 @@ export default function ProjectCard({ project }: { project: CatalogItem }) {
           <div>
             <p
               className="font-mono text-[11px] uppercase tracking-widest"
-              style={{ color: project.accent }}
+              style={{ color: accentText(project.accent) }}
             >
               {project.category}
             </p>
